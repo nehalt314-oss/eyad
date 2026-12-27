@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+<style>
+:root{
+  --cream:#fff0c9; --paper:#fffdf8; --red:#a91635; --deep:#76142b;
+  --shadow:0 18px 35px rgba(83,39,23,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}
+body{
+  min-height:100vh; overflow:hidden; color:#532b2b;
+  background:radial-gradient(ellipse at center,#fff5d9 0%,#ffedc2 70%,#ffe7b0 100%);
+}
+.scene{height:100svh;width:100%;display:grid;place-items:center;perspective:1500px;position:relative}
+.scene:after{content:"";position:absolute;inset:auto 8% 8%;height:25px;border-radius:50%;background:#9d6d3c22;filter:blur(20px)}
+.hint{position:absolute;top:7%;text-align:center;color:#8c4550;font-size:clamp(14px,3.5vw,19px);z-index:10;letter-spacing:.2px}
+.envelope-wrap{position:relative;width:min(78vw,390px);height:min(57vw,285px);min-height:205px;transform-style:preserve-3d;transition:opacity .7s,transform .9s}
+.envelope{position:absolute;inset:0;background:#fff;border-radius:5px;box-shadow:var(--shadow);overflow:visible}
+.env-back{position:absolute;inset:0;background:#f9f8f4;border-radius:5px}
+.env-left,.env-right{position:absolute;inset:0;z-index:4}
+.env-left:before{content:"";position:absolute;inset:0;background:#f2f0eb;clip-path:polygon(0 0,52% 50%,0 100%)}
+.env-right:before{content:"";position:absolute;inset:0;background:#faf9f5;clip-path:polygon(100% 0,48% 50%,100% 100%)}
+.env-bottom{position:absolute;inset:0;z-index:5;background:#fff;clip-path:polygon(0 100%,50% 42%,100% 100%);filter:drop-shadow(0 -2px 2px #0000000c)}
+.env-flap{position:absolute;inset:0;z-index:7;background:#fff;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform 1s ease;filter:drop-shadow(0 2px 2px #00000012)}
+.card{
+ position:absolute;z-index:3;left:7%;width:86%;height:112%;bottom:5%;
+ background:#a91535;border:7px solid #fff;box-shadow:0 8px 18px #5e15252e;
+ transform:translateY(28%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);
+ overflow:hidden;padding:8px;color:white;
+}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff26 1px,transparent 1.5px);background-size:10px 10px;opacity:.55}
+.cover-grid{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px;transform:rotate(-2deg) scale(1.02)}
+.cover-grid img{width:100%;height:100%;object-fit:cover;border:4px solid #fff;border-radius:50%;min-height:0}
+.cover-label{position:absolute;bottom:8%;left:4%;right:4%;padding:7px;background:#fff;color:#9e1735;font-size:clamp(10px,2.7vw,14px);font-weight:bold;text-align:center;transform:rotate(2deg)}
+.open .env-flap{transform:rotateX(180deg);z-index:1}
+.open .card{transform:translateY(-34%)}
+.open .envelope-wrap{transform:translateY(18px)}
+button{font:inherit;border:0;cursor:pointer}
+.action{
+ position:absolute;bottom:8%;z-index:20;background:#a91535;color:white;border-radius:30px;
+ padding:13px 27px;box-shadow:0 7px 18px #7a1b3033;font-size:15px
+}
+.book{display:none;width:min(92vw,760px);height:min(66vh,490px);min-height:310px;position:relative;perspective:1800px;filter:drop-shadow(0 14px 20px #603a2430)}
+.book.show{display:block;animation:bookIn .9s both}
+@keyframes bookIn{from{opacity:0;transform:translateY(35px) scale(.9)}to{opacity:1;transform:none}}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;transform-style:preserve-3d}
+.page{position:relative;background:var(--paper);overflow:hidden;border:1px solid #e7dfd1;padding:clamp(10px,2vw,22px);box-shadow:inset 0 0 20px #8e5c2910}
+.page.left{border-radius:5px 0 0 5px}
+.page.right{border-radius:0 5px 5px 0}
+.page img{width:100%;height:100%;object-fit:contain;background:#fff}
+.page.textpage{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.9;font-size:clamp(12px,2.5vw,17px);color:#5e4242}
+.page.textpage p{max-width:95%;margin:0}
+.page:after{content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none;opacity:.35}
+.page.left:after{right:0;background:linear-gradient(90deg,transparent,#8c6a3c1c)}
+.page.right:after{left:0;background:linear-gradient(270deg,transparent,#8c6a3c1c)}
+.turner{position:absolute;inset:0 50% 0 0;transform-origin:right center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,.05,.2,1);z-index:5}
+.turner.flipped{transform:rotateY(-180deg)}
+.turn-face{position:absolute;inset:0;backface-visibility:hidden;background:#fffdf8;border:1px solid #e7dfd1;overflow:hidden;padding:12px}
+.turn-face img{width:100%;height:100%;object-fit:contain}
+.turn-face.back{transform:rotateY(180deg)}
+.book-controls{position:absolute;left:0;right:0;bottom:-58px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.book-controls button{background:#a91535;color:#fff;border-radius:24px;padding:10px 20px}
+.book-controls button:disabled{opacity:.35;cursor:default}
+.counter{font-size:13px;color:#874653}
+.replay{display:none;position:absolute;bottom:8%;z-index:30;background:#a91535;color:#fff;border-radius:30px;padding:13px 24px}
+@media(max-width:480px){
+ .book{height:58vh;min-height:290px}
+ .page{padding:7px}
+ .turn-face{padding:7px}
+}
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <div class="hint" id="hint">A little envelope, full of our memories ❤️</div>
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope">
+      <div class="env-back"></div>
+      <div class="card">
+        <div class="cover-grid">
+          <img src="IMG-20261228-WA0002.jpg" alt="Our cover">
+          <img src="IMG-20261228-WA0003.jpg" alt="Our memory">
+          <div class="cover-label">Our memories ❤️</div>
+        </div>
+      </div>
+      <div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div>
+    </div>
+  </div>
+  <button class="action" id="openBtn">Open the letter ♥</button>
 
+  <section class="book" id="book" aria-label="Memory book">
+    <div class="spread">
+      <div class="page left"><img src="IMG-20261228-WA0003.jpg" alt="Memory 2"></div>
+      <div class="page right"><img src="IMG-20261224-WA0086.jpg" alt="Memory and words"></div>
+    </div>
+    <div class="turner" id="turner">
+      <div class="turn-face"><img src="IMG-20261228-WA0001.jpg" alt="Memory 4"></div>
+      <div class="turn-face back"><img src="IMG-20261224-WA0086.jpg" alt="Memory and words"></div>
+    </div>
+    <div class="book-controls">
+      <button id="prevBtn" disabled>السابق</button>
+      <span class="counter" id="counter">صفحة 1 من 2</span>
+      <button id="nextBtn">التالي ♥</button>
+    </div>
+  </section>
+  <button class="replay" id="replayBtn">شاهديها من الأول ♥</button>
+</main>
+<script>
+const scene=document.getElementById('scene');
+const openBtn=document.getElementById('openBtn');
+const envelopeWrap=document.getElementById('envelopeWrap');
+const book=document.getElementById('book');
+const hint=document.getElementById('hint');
+const turner=document.getElementById('turner');
+const nextBtn=document.getElementById('nextBtn');
+const prevBtn=document.getElementById('prevBtn');
+const counter=document.getElementById('counter');
+const replayBtn=document.getElementById('replayBtn');
+let page=1;
+openBtn.addEventListener('click',()=>{
+ scene.classList.add('open');
+ openBtn.style.display='none';
+ hint.textContent='A little piece of us ❤️';
+ setTimeout(()=>{
+   envelopeWrap.style.display='none';
+   book.classList.add('show');
+   hint.textContent='Our story, one page at a time ♥';
+ },1300);
+});
+function update(){
+ counter.textContent=`صفحة ${page} من 2`;
+ prevBtn.disabled=page===1;
+ nextBtn.disabled=page===2;
+ turner.classList.toggle('flipped',page===2);
+ if(page===2){nextBtn.style.display='none';replayBtn.style.display='block'}
+ else{nextBtn.style.display='inline-block';replayBtn.style.display='none'}
+}
+nextBtn.addEventListener('click',()=>{if(page<2){page++;update()}});
+prevBtn.addEventListener('click',()=>{if(page>1){page--;update()}});
+replayBtn.addEventListener('click',()=>location.reload());
+</script>
+</body>
+</html>
