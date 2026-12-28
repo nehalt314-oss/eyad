@@ -69,7 +69,7 @@ body{
  bottom:15%;
  z-index:8;
  filter:drop-shadow(0 15px 15px #4c1d2530);
- transition:opacity 1s, transform 1s;
+ transition:opacity 1s,transform 1s;
 }
 
 .env-base{
@@ -360,15 +360,15 @@ button:disabled{
  </button>
 
  <button id="nextBtn" onclick="nextStep()" disabled>
-  التالي ←
+  Next →
  </button>
 
  <button id="closeBtn" onclick="closeBook()" disabled>
-  اقفل الكتاب 📖
+  Next →
  </button>
 
  <button id="backBtn" onclick="showBack()" disabled>
-  الصورة الأخيرة ❤️
+  Next →
  </button>
 
 </div>
@@ -396,6 +396,7 @@ function openEnvelope(){
 
  setTimeout(()=>{
   envelope.style.opacity='0';
+  envelope.style.transform='translateY(30px) scale(.8)';
   envelope.style.pointerEvents='none';
 
   first.classList.add('show');
@@ -405,6 +406,7 @@ function openEnvelope(){
 
   setTimeout(()=>{
    envelope.style.display='none';
+   envelope.remove();
   },1000);
 
  },1100);
