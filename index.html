@@ -69,6 +69,7 @@ body{
  bottom:15%;
  z-index:8;
  filter:drop-shadow(0 15px 15px #4c1d2530);
+ transition:opacity 1s, transform 1s;
 }
 
 .env-base{
@@ -394,9 +395,18 @@ function openEnvelope(){
  seal.style.opacity='0';
 
  setTimeout(()=>{
+  envelope.style.opacity='0';
+  envelope.style.pointerEvents='none';
+
   first.classList.add('show');
+
   document.getElementById('startBtn').disabled=true;
   document.getElementById('nextBtn').disabled=false;
+
+  setTimeout(()=>{
+   envelope.style.display='none';
+  },1000);
+
  },1100);
 }
 
