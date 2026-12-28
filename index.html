@@ -11,12 +11,15 @@
 *{box-sizing:border-box}
 
 html,body{
- margin:0;width:100%;height:100%;
+ margin:0;
+ width:100%;
+ height:100%;
  overflow:hidden;
 }
 
 body{
- display:grid;place-items:center;
+ display:grid;
+ place-items:center;
  background:radial-gradient(ellipse at center,#fff4dc 0%,#f5dfb4 72%,#e9c995 100%);
  font-family:Georgia,"Times New Roman",serif;
 }
@@ -27,101 +30,141 @@ body{
  height:100svh;
  max-height:850px;
  perspective:1600px;
- display:grid;place-items:center;
+ display:grid;
+ place-items:center;
 }
 
 .heading{
- position:absolute;top:5%;
- width:100%;text-align:center;
+ position:absolute;
+ top:5%;
+ width:100%;
+ text-align:center;
  color:#701327;
  font-size:clamp(19px,5vw,25px);
  z-index:15;
 }
+
 .heading small{
- display:block;margin-top:8px;
- font:13px Arial;color:#9a6551;
+ display:block;
+ margin-top:8px;
+ font:13px Arial;
+ color:#9a6551;
 }
 
 .shadow{
- position:absolute;width:75%;height:17%;
- bottom:13%;border-radius:50%;
- background:#54202b30;filter:blur(24px);
+ position:absolute;
+ width:75%;
+ height:17%;
+ bottom:13%;
+ border-radius:50%;
+ background:#54202b30;
+ filter:blur(24px);
 }
 
+/* الظرف */
 .envelope{
  position:absolute;
  width:min(78vw,330px);
- height:210px;bottom:15%;
+ height:210px;
+ bottom:15%;
  z-index:8;
  filter:drop-shadow(0 15px 15px #4c1d2530);
- transition:opacity 1s;
 }
 
 .env-base{
- position:absolute;inset:0;border-radius:8px;
- background:#fffaf1;border:1px solid #e6d4bb;
+ position:absolute;
+ inset:0;
+ border-radius:8px;
+ background:#fffaf1;
+ border:1px solid #e6d4bb;
  overflow:hidden;
 }
+
 .env-base:before{
- content:"";position:absolute;inset:0;
+ content:"";
+ position:absolute;
+ inset:0;
  background:
  linear-gradient(140deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%),
  linear-gradient(220deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%);
 }
+
 .env-front{
- position:absolute;inset:0;
+ position:absolute;
+ inset:0;
  background:linear-gradient(145deg,#fffdf8,#eadcc9);
  clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%);
  z-index:3;
 }
+
 .flap{
- position:absolute;left:0;right:0;top:0;height:61%;
+ position:absolute;
+ left:0;
+ right:0;
+ top:0;
+ height:61%;
  background:linear-gradient(145deg,#fffdf8,#e9d8c1);
  clip-path:polygon(0 0,100% 0,50% 100%);
  transform-origin:top;
  z-index:4;
  transition:transform 1.2s;
 }
+
 .seal{
- position:absolute;z-index:5;
- left:50%;top:43%;
+ position:absolute;
+ z-index:5;
+ left:50%;
+ top:43%;
  transform:translate(-50%,-50%);
- font-size:30px;transition:opacity .35s;
+ font-size:30px;
+ transition:opacity .35s;
 }
 
+/* الصورة الأولى */
 .first-photo{
  position:absolute;
  width:min(82vw,340px);
  height:min(115vw,470px);
  max-height:65svh;
- bottom:19%;left:50%;
- z-index:12;opacity:0;
+ bottom:19%;
+ left:50%;
+ z-index:12;
+ opacity:0;
  transform:translate(-50%,40px) scale(.85);
- transition:all 1s;
+ transition:opacity 1s,transform 1s;
  pointer-events:none;
 }
+
 .first-photo.show{
  opacity:1;
  transform:translate(-50%,-10px) scale(1);
 }
+
 .first-photo img{
- width:100%;height:100%;
- display:block;object-fit:contain;
- background:white;border-radius:5px;
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
+ background:white;
+ border-radius:5px;
  box-shadow:0 12px 28px #35101b40;
 }
 
+/* الكتاب */
 .book-wrap{
  position:absolute;
  width:min(82vw,340px);
  height:min(115vw,470px);
  max-height:65svh;
- bottom:18%;left:50%;
- z-index:6;opacity:0;
+ bottom:18%;
+ left:50%;
+ z-index:6;
+ opacity:0;
  transform:translate(-50%,45px) scale(.8);
- transition:all 1s;
+ transition:opacity 1s,transform 1s;
  pointer-events:none;
 }
+
 .book-wrap.emerge{
  opacity:1;
  transform:translate(-50%,-10px) scale(1);
@@ -129,63 +172,93 @@ body{
 }
 
 .book{
- position:absolute;inset:0;
+ position:absolute;
+ inset:0;
  transform-style:preserve-3d;
  transition:transform 1.5s;
 }
 
 .pages{
- position:absolute;inset:0;
+ position:absolute;
+ inset:0;
  display:grid;
  grid-template-columns:1fr 1fr;
  direction:ltr;
- background:#fffaf0;border-radius:5px;
+ background:#fffaf0;
+ border-radius:5px;
  overflow:hidden;
  box-shadow:0 12px 25px #35101b35;
 }
+
 .pages img{
- width:100%;height:100%;
- display:block;object-fit:contain;
- background:#fffaf0;padding:3px;
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
+ background:#fffaf0;
+ padding:3px;
 }
 
 .front-cover,.back-cover{
- position:absolute;inset:0;
- border-radius:5px;overflow:hidden;
+ position:absolute;
+ inset:0;
+ border-radius:5px;
+ overflow:hidden;
  backface-visibility:hidden;
  box-shadow:0 12px 28px #35101b40;
 }
+
 .front-cover{
  z-index:3;
  transform-origin:left center;
  transition:transform 1.65s;
 }
+
 .front-cover img,.back-cover img{
- width:100%;height:100%;
- display:block;object-fit:contain;
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
  background:white;
 }
-.front-cover.open{transform:rotateY(-165deg)}
+
+.front-cover.open{
+ transform:rotateY(-165deg);
+}
+
 .back-cover{
  transform:rotateY(180deg);
  z-index:2;
 }
-.book.show-back{transform:rotateY(180deg)}
 
+.book.show-back{
+ transform:rotateY(180deg);
+}
+
+/* القلوب */
 .hearts{
- position:absolute;inset:0;
- overflow:hidden;pointer-events:none;z-index:1;
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
 }
+
 .heart{
- position:absolute;bottom:-30px;color:#9b1834;
- opacity:0;animation:float 6s linear infinite;
+ position:absolute;
+ bottom:-30px;
+ color:#9b1834;
+ opacity:0;
+ animation:float 6s linear infinite;
 }
+
 @keyframes float{
  0%{transform:translateY(0);opacity:0}
  15%{opacity:.5}
  100%{transform:translateY(-95svh) rotate(35deg);opacity:0}
 }
 
+/* الأزرار */
 .controls{
  position:absolute;
  bottom:5%;
@@ -198,20 +271,35 @@ body{
  gap:9px;
  flex-wrap:wrap;
 }
+
 button{
- border:0;border-radius:30px;
+ border:0;
+ border-radius:30px;
  padding:13px 22px;
- background:#78172d;color:white;
- font-size:15px;font-weight:bold;
+ background:#78172d;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
  box-shadow:0 5px 15px #650b1c35;
  cursor:pointer;
 }
-button:active{transform:scale(.96)}
-button:disabled{display:none}
+
+button:active{
+ transform:scale(.96);
+}
+
+button:disabled{
+ display:none;
+}
 
 @media(max-height:650px){
- .envelope{height:170px;bottom:12%}
- .book-wrap,.first-photo{height:57svh}
+ .envelope{
+  height:170px;
+  bottom:12%;
+ }
+ .book-wrap,.first-photo{
+  height:57svh;
+ }
  .book-wrap{bottom:18%}
  .first-photo{bottom:20%}
  .controls{bottom:2%}
@@ -230,10 +318,12 @@ button:disabled{display:none}
 <div class="hearts" id="hearts"></div>
 <div class="shadow"></div>
 
+<!-- الصورة الأولى -->
 <div class="first-photo" id="firstPhoto">
  <img src="IMG-20261228-WA0002.jpg" alt="الصورة الأولى">
 </div>
 
+<!-- الكتاب -->
 <div class="book-wrap" id="bookWrap">
  <div class="book" id="book">
 
@@ -253,6 +343,7 @@ button:disabled{display:none}
  </div>
 </div>
 
+<!-- الظرف -->
 <div class="envelope" id="envelope">
  <div class="env-base"></div>
  <div class="env-front"></div>
@@ -260,11 +351,25 @@ button:disabled{display:none}
  <div class="seal" id="seal">❤️</div>
 </div>
 
+<!-- أزرار التحكم -->
 <div class="controls">
- <button id="startBtn" onclick="openEnvelope()">افتح المفاجأة ❤️</button>
- <button id="nextBtn" onclick="nextStep()" disabled>التالي ←</button>
- <button id="closeBtn" onclick="closeBook()" disabled>اقفل الكتاب 📖</button>
- <button id="backBtn" onclick="showBack()" disabled>الصورة الأخيرة ❤️</button>
+
+ <button id="startBtn" onclick="openEnvelope()">
+  افتح المفاجأة ❤️
+ </button>
+
+ <button id="nextBtn" onclick="nextStep()" disabled>
+  التالي ←
+ </button>
+
+ <button id="closeBtn" onclick="closeBook()" disabled>
+  اقفل الكتاب 📖
+ </button>
+
+ <button id="backBtn" onclick="showBack()" disabled>
+  الصورة الأخيرة ❤️
+ </button>
+
 </div>
 
 </main>
@@ -282,13 +387,13 @@ const book=document.getElementById('book');
 
 function openEnvelope(){
  if(step!==0)return;
+
  step=1;
 
  flap.style.transform='rotateX(180deg)';
  seal.style.opacity='0';
 
  setTimeout(()=>{
-  envelope.style.opacity='0';
   first.classList.add('show');
   document.getElementById('startBtn').disabled=true;
   document.getElementById('nextBtn').disabled=false;
@@ -296,25 +401,26 @@ function openEnvelope(){
 }
 
 function nextStep(){
- if(step===1){
-  first.classList.remove('show');
-  envelope.style.display='none';
+ if(step!==1)return;
 
-  wrap.classList.add('emerge');
+ first.classList.remove('show');
 
-  setTimeout(()=>{
-   cover.classList.add('open');
-   step=2;
-   document.getElementById('nextBtn').disabled=true;
-   document.getElementById('closeBtn').disabled=false;
-  },1000);
- }
+ wrap.classList.add('emerge');
+
+ setTimeout(()=>{
+  cover.classList.add('open');
+  step=2;
+
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('closeBtn').disabled=false;
+ },1000);
 }
 
 function closeBook(){
  if(step!==2)return;
 
  cover.classList.remove('open');
+
  step=3;
 
  document.getElementById('closeBtn').disabled=true;
@@ -325,7 +431,9 @@ function showBack(){
  if(step!==3)return;
 
  book.classList.add('show-back');
+
  step=4;
+
  document.getElementById('backBtn').disabled=true;
 }
 
