@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,132 +6,324 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#650b1c">
 <title>To My Favorite Person ❤️</title>
+
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#fff4dc 0%,#f5dfb4 72%,#e9c995 100%);font-family:Georgia,"Times New Roman",serif}
-.scene{position:relative;width:min(94vw,440px);height:100svh;max-height:850px;perspective:1600px;display:grid;place-items:center}
-.heading{position:absolute;top:6%;width:100%;text-align:center;color:#701327;font-size:clamp(19px,5vw,25px);text-shadow:0 1px #fff}
-.heading small{display:block;margin-top:8px;font:13px Arial;color:#9a6551}
-.shadow{position:absolute;width:75%;height:17%;bottom:13%;border-radius:50%;background:#54202b30;filter:blur(24px)}
-.envelope{position:absolute;width:min(78vw,330px);height:210px;bottom:15%;z-index:8;filter:drop-shadow(0 15px 15px #4c1d2530)}
-.env-base{position:absolute;inset:0;border-radius:8px;background:#fffaf1;border:1px solid #e6d4bb;overflow:hidden}
-.env-base:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%),linear-gradient(220deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%)}
-.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#fffdf8,#eadcc9);clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%);z-index:3}
-.flap{position:absolute;left:0;right:0;top:0;height:61%;background:linear-gradient(145deg,#fffdf8,#e9d8c1);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform 1.2s cubic-bezier(.2,.75,.2,1)}
-.seal{position:absolute;z-index:5;left:50%;top:43%;transform:translate(-50%,-50%);font-size:30px;transition:opacity .35s}
-.book-wrap{position:absolute;width:min(76vw,315px);height:min(115vw,470px);max-height:62svh;bottom:20%;z-index:4;opacity:0;transform:translateY(45px) scale(.78);transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.2,.75,.2,1),opacity .8s}
-.book-wrap.emerge{opacity:1;transform:translateY(-50px) scale(1)}
-.book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.2,.7,.15,1)}
-.pages{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;direction:ltr;background:#fffaf0;border-radius:5px;overflow:hidden;box-shadow:0 12px 25px #35101b35}
-.pages img{width:100%;height:100%;object-fit:contain;background:#fffaf0;padding:4px}
-.front-cover,.back-cover{position:absolute;inset:0;border-radius:5px;overflow:hidden;backface-visibility:hidden;box-shadow:0 12px 28px #35101b40}
-.front-cover{z-index:3;transform-origin:left center;transition:transform 1.65s cubic-bezier(.2,.7,.15,1)}
-.front-cover img,.back-cover img{width:100%;height:100%;object-fit:contain;background:white}
-.front-cover.open{transform:rotateY(-165deg)}
-.back-cover{transform:rotateY(180deg);z-index:2}
-.book.show-back{transform:rotateY(180deg)}
-.book.return-front{transform:rotateY(0deg)}
-.replay{position:absolute;bottom:3%;z-index:20;border:1px solid #8b3041;background:#fff8ed;color:#6d1226;border-radius:25px;padding:11px 22px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .4s}
-.replay.visible{opacity:1;pointer-events:auto}
-.hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.heart{position:absolute;bottom:-30px;color:#9b1834;opacity:0;animation:float 6s linear infinite}
-@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.5}100%{transform:translateY(-95svh) rotate(35deg);opacity:0}}
-@media(max-height:650px){.envelope{height:170px;bottom:12%}.book-wrap{height:58svh;bottom:18%}.book-wrap.emerge{transform:translateY(-34px) scale(.9)}}
+
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden
+}
+
+body{
+ display:grid;place-items:center;
+ background:radial-gradient(ellipse at center,#fff4dc 0%,#f5dfb4 72%,#e9c995 100%);
+ font-family:Georgia,"Times New Roman",serif
+}
+
+.scene{
+ position:relative;width:min(94vw,440px);
+ height:100svh;max-height:850px;
+ perspective:1600px;display:grid;place-items:center
+}
+
+.heading{
+ position:absolute;top:6%;width:100%;
+ text-align:center;color:#701327;
+ font-size:clamp(19px,5vw,25px);
+ text-shadow:0 1px #fff
+}
+
+.heading small{
+ display:block;margin-top:8px;
+ font:13px Arial;color:#9a6551
+}
+
+.shadow{
+ position:absolute;width:75%;height:17%;bottom:13%;
+ border-radius:50%;background:#54202b30;filter:blur(24px)
+}
+
+.envelope{
+ position:absolute;width:min(78vw,330px);
+ height:210px;bottom:15%;z-index:8;
+ filter:drop-shadow(0 15px 15px #4c1d2530);
+ transition:opacity 1s
+}
+
+.env-base{
+ position:absolute;inset:0;border-radius:8px;
+ background:#fffaf1;border:1px solid #e6d4bb;overflow:hidden
+}
+
+.env-base:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(140deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%),
+ linear-gradient(220deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%)
+}
+
+.env-front{
+ position:absolute;inset:0;
+ background:linear-gradient(145deg,#fffdf8,#eadcc9);
+ clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%);
+ z-index:3
+}
+
+.flap{
+ position:absolute;left:0;right:0;top:0;height:61%;
+ background:linear-gradient(145deg,#fffdf8,#e9d8c1);
+ clip-path:polygon(0 0,100% 0,50% 100%);
+ transform-origin:top;z-index:4;
+ transition:transform 1.2s cubic-bezier(.2,.75,.2,1)
+}
+
+.seal{
+ position:absolute;z-index:5;left:50%;top:43%;
+ transform:translate(-50%,-50%);
+ font-size:30px;transition:opacity .35s
+}
+
+/* الصورة الأولى الخارجة من الظرف */
+.first-photo{
+ position:absolute;
+ width:min(76vw,315px);
+ height:min(115vw,470px);
+ max-height:62svh;
+ bottom:20%;
+ z-index:6;
+ opacity:0;
+ transform:translateY(100px) scale(.7);
+ transition:transform 1.5s cubic-bezier(.2,.75,.2,1),opacity 1s;
+ pointer-events:none;
+}
+
+.first-photo.show{
+ opacity:1;
+ transform:translateY(-50px) scale(1)
+}
+
+.first-photo.hide{
+ opacity:0;
+ transform:translateY(-80px) scale(.85)
+}
+
+.first-photo img{
+ width:100%;height:100%;object-fit:contain;
+ background:white;border-radius:5px;
+ box-shadow:0 12px 28px #35101b40
+}
+
+/* الكتاب */
+.book-wrap{
+ position:absolute;
+ width:min(76vw,315px);
+ height:min(115vw,470px);
+ max-height:62svh;
+ bottom:20%;z-index:5;
+ opacity:0;
+ transform:translateY(45px) scale(.78);
+ transform-style:preserve-3d;
+ transition:transform 1.35s cubic-bezier(.2,.75,.2,1),opacity .8s;
+ pointer-events:none
+}
+
+.book-wrap.emerge{
+ opacity:1;
+ transform:translateY(-50px) scale(1)
+}
+
+.book{
+ position:absolute;inset:0;
+ transform-style:preserve-3d;
+ transition:transform 1.5s cubic-bezier(.2,.7,.15,1)
+}
+
+.pages{
+ position:absolute;inset:0;
+ display:grid;grid-template-columns:1fr 1fr;
+ direction:ltr;background:#fffaf0;
+ border-radius:5px;overflow:hidden;
+ box-shadow:0 12px 25px #35101b35
+}
+
+.pages img{
+ width:100%;height:100%;
+ object-fit:contain;background:#fffaf0;padding:4px
+}
+
+.front-cover,.back-cover{
+ position:absolute;inset:0;border-radius:5px;
+ overflow:hidden;backface-visibility:hidden;
+ box-shadow:0 12px 28px #35101b40
+}
+
+.front-cover{
+ z-index:3;
+ transform-origin:left center;
+ transition:transform 1.65s cubic-bezier(.2,.7,.15,1)
+}
+
+.front-cover img,.back-cover img{
+ width:100%;height:100%;
+ object-fit:contain;background:white
+}
+
+.front-cover.open{
+ transform:rotateY(-165deg)
+}
+
+.back-cover{
+ transform:rotateY(180deg);
+ z-index:2
+}
+
+.book.show-back{
+ transform:rotateY(180deg)
+}
+
+.hearts{
+ position:absolute;inset:0;overflow:hidden;pointer-events:none
+}
+
+.heart{
+ position:absolute;bottom:-30px;color:#9b1834;
+ opacity:0;animation:float 6s linear infinite
+}
+
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.5}
+ 100%{transform:translateY(-95svh) rotate(35deg);opacity:0}
+}
+
+@media(max-height:650px){
+ .envelope{height:170px;bottom:12%}
+ .book-wrap,.first-photo{height:58svh;bottom:18%}
+ .book-wrap.emerge,.first-photo.show{
+  transform:translateY(-34px) scale(.9)
+ }
+}
 </style>
 </head>
+
 <body>
 <main class="scene">
-  <div class="heading">To My Favorite Person ❤️<small>A little surprise, made with love</small></div>
-  <div class="hearts" id="hearts"></div>
-  <div class="shadow"></div>
 
-  <div class="book-wrap" id="bookWrap">
-    <div class="book" id="book">
-      <div class="pages">
-        <img src="IMG-20261228-WA0003.jpg" alt="الصفحة الأولى">
-        <img src="IMG-20261224-WA0086.jpg" alt="الصفحة الثانية">
-      </div>
-      <div class="front-cover" id="frontCover">
-        <img src="IMG-20261228-WA0002.jpg" alt="الغلاف الأمامي">
-      </div>
-      <div class="back-cover">
-        <img src="IMG-20261228-WA0001.jpg" alt="الغلاف الخلفي">
-      </div>
-    </div>
+<div class="heading">
+ To My Favorite Person ❤️
+ <small>A little surprise, made with love</small>
+</div>
+
+<div class="hearts" id="hearts"></div>
+<div class="shadow"></div>
+
+<!-- الصورة الأولى -->
+<div class="first-photo" id="firstPhoto">
+ <img src="IMG-20261228-WA0002.jpg" alt="الصورة الأولى">
+</div>
+
+<!-- الكتاب -->
+<div class="book-wrap" id="bookWrap">
+ <div class="book" id="book">
+
+  <!-- الصورتان الثانية والثالثة -->
+  <div class="pages">
+   <img src="IMG-20261228-WA0003.jpg" alt="الصورة الثانية">
+   <img src="IMG-20261224-WA0086.jpg" alt="الصورة الثالثة">
   </div>
 
-  <div class="envelope" id="envelope">
-    <div class="env-base"></div>
-    <div class="env-front"></div>
-    <div class="flap" id="flap"></div>
-    <div class="seal" id="seal">❤️</div>
+  <!-- غلاف الكتاب الأمامي -->
+  <div class="front-cover" id="frontCover">
+   <img src="IMG-20261228-WA0002.jpg" alt="الغلاف الأمامي">
   </div>
-  <button class="replay" id="replay" onclick="playAgain()">إعادة المفاجأة ❤️</button>
+
+  <!-- الصورة الرابعة: غلاف الضهر -->
+  <div class="back-cover">
+   <img src="IMG-20261228-WA0001.jpg" alt="الصورة الرابعة">
+  </div>
+
+ </div>
+</div>
+
+<!-- الظرف -->
+<div class="envelope" id="envelope">
+ <div class="env-base"></div>
+ <div class="env-front"></div>
+ <div class="flap" id="flap"></div>
+ <div class="seal" id="seal">❤️</div>
+</div>
+
 </main>
+
 <script>
 const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
-let running = false;
-async function playAgain(){
-  if(running)return;
-  running=true;
-  const wrap=document.getElementById('bookWrap');
-  const book=document.getElementById('book');
-  const cover=document.getElementById('frontCover');
-  const flap=document.getElementById('flap');
-  const seal=document.getElementById('seal');
-  const envelope=document.getElementById('envelope');
-  const replay=document.getElementById('replay');
 
-  replay.classList.remove('visible');
-  wrap.className='book-wrap';
-  book.className='book';
-  cover.className='front-cover';
-  flap.style.transform='rotateX(0deg)';
-  seal.style.opacity='1';
-  envelope.style.opacity='1';
-  await pause(500);
+async function startSurprise(){
 
-  // Envelope opens, and the first/front picture rises out and stays visible.
-  flap.style.transform='rotateX(180deg)';
-  seal.style.opacity='0';
-  await pause(850);
-  wrap.classList.add('emerge');
-  await pause(1700);
+ const wrap=document.getElementById('bookWrap');
+ const book=document.getElementById('book');
+ const cover=document.getElementById('frontCover');
+ const flap=document.getElementById('flap');
+ const seal=document.getElementById('seal');
+ const envelope=document.getElementById('envelope');
+ const first=document.getElementById('firstPhoto');
 
-  // The front cover opens like a book, revealing the two inside photos.
-  cover.classList.add('open');
-  await pause(2400);
+ // 1 - فتح الظرف
+ await pause(900);
+ flap.style.transform='rotateX(180deg)';
+ seal.style.opacity='0';
 
-  // The two-page spread closes under the front cover.
-  cover.classList.remove('open');
-  await pause(1900);
+ await pause(1000);
 
-  // Turn the closed book to show its back cover photo.
-  book.classList.add('show-back');
-  await pause(1900);
+ // 2 - خروج الصورة الأولى كاملة
+ first.classList.add('show');
 
-  // Turn it back so the first/front photo appears again.
-  book.classList.remove('show-back');
-  book.classList.add('return-front');
-  await pause(1600);
+ await pause(2800);
 
-  envelope.style.opacity='0';
-  replay.classList.add('visible');
-  running=false;
+ // 3 - اختفاء الصورة الأولى وظهور الكتاب
+ first.classList.add('hide');
+ await pause(1000);
+
+ envelope.style.opacity='0';
+ await pause(500);
+
+ wrap.classList.add('emerge');
+ await pause(1700);
+
+ // 4 - فتح غلاف الكتاب وظهور الصورتين
+ cover.classList.add('open');
+ await pause(3000);
+
+ // 5 - قفل الكتاب
+ cover.classList.remove('open');
+ await pause(1900);
+
+ // 6 - قلب الكتاب لظهور غلاف الضهر فقط
+ book.classList.add('show-back');
+ await pause(2200);
+
+ // الصورة الرابعة تظل ظاهرة للنهاية
 }
+
 function addHearts(){
  const area=document.getElementById('hearts');
+
  for(let i=0;i<13;i++){
-  const h=document.createElement('span');h.className='heart';h.textContent='♥';
+  const h=document.createElement('span');
+  h.className='heart';
+  h.textContent='♥';
   h.style.left=(Math.random()*100)+'%';
   h.style.animationDelay=(Math.random()*6)+'s';
   h.style.fontSize=(12+Math.random()*13)+'px';
   area.appendChild(h);
  }
 }
+
 addHearts();
-window.addEventListener('load',()=>setTimeout(playAgain,600));
+
+window.addEventListener('load',()=>{
+ setTimeout(startSurprise,600);
+});
 </script>
+
 </body>
 </html>
