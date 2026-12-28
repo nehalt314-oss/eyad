@@ -61,6 +61,79 @@ body{
  filter:blur(24px);
 }
 
+/* شاشة العد التنازلي */
+.countdown-screen{
+ position:absolute;
+ inset:0;
+ z-index:25;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ text-align:center;
+ background:radial-gradient(ellipse at center,#fff4dc 0%,#f5dfb4 72%,#e9c995 100%);
+}
+
+.countdown-title{
+ color:#701327;
+ font-size:clamp(25px,7vw,34px);
+ margin-bottom:12px;
+}
+
+.countdown-subtitle{
+ color:#9a6551;
+ font:15px Arial;
+ margin-bottom:35px;
+}
+
+.timer{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+ width:100%;
+ max-width:370px;
+ direction:ltr;
+}
+
+.timer-box{
+ background:#78172d;
+ color:white;
+ border-radius:14px;
+ padding:17px 4px;
+ box-shadow:0 7px 18px #650b1c30;
+}
+
+.timer-number{
+ display:block;
+ font-size:clamp(25px,7vw,34px);
+ font-weight:bold;
+ font-family:Arial;
+}
+
+.timer-label{
+ display:block;
+ margin-top:7px;
+ font-size:12px;
+ color:#ffe6d8;
+}
+
+.countdown-footer{
+ margin-top:35px;
+ color:#78172d;
+ font-size:17px;
+}
+
+.countdown-heart{
+ font-size:30px;
+ margin-top:15px;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.2)}
+}
+
 /* الظرف */
 .envelope{
  position:absolute;
@@ -70,6 +143,11 @@ body{
  z-index:8;
  filter:drop-shadow(0 15px 15px #4c1d2530);
  transition:opacity 1s,transform 1s;
+ display:none;
+}
+
+.envelope.visible{
+ display:block;
 }
 
 .env-base{
@@ -293,6 +371,14 @@ button:disabled{
  display:none;
 }
 
+#startBtn{
+ display:none;
+}
+
+#startBtn.unlocked{
+ display:block;
+}
+
 @media(max-height:650px){
  .envelope{
   height:170px;
@@ -304,6 +390,8 @@ button:disabled{
  .book-wrap{bottom:18%}
  .first-photo{bottom:20%}
  .controls{bottom:2%}
+ .countdown-subtitle{margin-bottom:22px}
+ .countdown-footer{margin-top:22px}
 }
 </style>
 </head>
@@ -318,6 +406,43 @@ button:disabled{
 
 <div class="hearts" id="hearts"></div>
 <div class="shadow"></div>
+
+<!-- شاشة العداد -->
+<div class="countdown-screen" id="countdownScreen">
+ <div class="countdown-title">Our Special Moment ❤️</div>
+
+ <div class="countdown-subtitle">
+  Every beautiful moment starts with you
+ </div>
+
+ <div class="timer">
+  <div class="timer-box">
+   <span class="timer-number" id="days">00</span>
+   <span class="timer-label">Days</span>
+  </div>
+
+  <div class="timer-box">
+   <span class="timer-number" id="hours">00</span>
+   <span class="timer-label">Hours</span>
+  </div>
+
+  <div class="timer-box">
+   <span class="timer-number" id="minutes">00</span>
+   <span class="timer-label">Minutes</span>
+  </div>
+
+  <div class="timer-box">
+   <span class="timer-number" id="seconds">00</span>
+   <span class="timer-label">Seconds</span>
+  </div>
+ </div>
+
+ <div class="countdown-footer">
+  Waiting for our new year together...
+ </div>
+
+ <div class="countdown-heart">❤️</div>
+</div>
 
 <!-- الصورة الأولى -->
 <div class="first-photo" id="firstPhoto">
@@ -378,16 +503,66 @@ button:disabled{
 <script>
 let step=0;
 
-const first=document.getElementById('firstPhoto');
+/* موعد فتح المفاجأة:
+   1 يناير 2027 الساعة 12 منتصف الليل بتوقيت مصر
+   UTC+2
+*/
+const openingTime = new Date('2026-12-31T22:00:00Z').getTime();
+
+const countdownScreen=document.getElementById('countdownScreen');
 const envelope=document.getElementById('envelope');
+const startBtn=document.getElementById('startBtn');
+
+const first=document.getElementById('firstPhoto');
 const flap=document.getElementById('flap');
 const seal=document.getElementById('seal');
 const wrap=document.getElementById('bookWrap');
 const cover=document.getElementById('frontCover');
 const book=document.getElementById('book');
 
+function updateCountdown(){
+ const now=Date.now();
+ const difference=openingTime-now;
+
+ if(difference<=0){
+  document.getElementById('days').textContent='00';
+  document.getElementById('hours').textContent='00';
+  document.getElementById('minutes').textContent='00';
+  document.getElementById('seconds').textContent='00';
+
+  countdownScreen.style.display='none';
+  envelope.classList.add('visible');
+  startBtn.classList.add('unlocked');
+
+  return true;
+ }
+
+ const days=Math.floor(difference/(1000*60*60*24));
+ const hours=Math.floor((difference/(1000*60*60))%24);
+ const minutes=Math.floor((difference/(1000*60))%60);
+ const seconds=Math.floor((difference/1000)%60);
+
+ document.getElementById('days').textContent=String(days).padStart(2,'0');
+ document.getElementById('hours').textContent=String(hours).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(minutes).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(seconds).padStart(2,'0');
+
+ return false;
+}
+
+updateCountdown();
+
+const countdownInterval=setInterval(()=>{
+ if(updateCountdown()){
+  clearInterval(countdownInterval);
+ }
+},1000);
+
+/* فتح الظرف */
 function openEnvelope(){
  if(step!==0)return;
+
+ if(Date.now()<openingTime)return;
 
  step=1;
 
@@ -401,7 +576,7 @@ function openEnvelope(){
 
   first.classList.add('show');
 
-  document.getElementById('startBtn').disabled=true;
+  startBtn.disabled=true;
   document.getElementById('nextBtn').disabled=false;
 
   setTimeout(()=>{
@@ -412,6 +587,7 @@ function openEnvelope(){
  },1100);
 }
 
+/* الانتقال للكتاب */
 function nextStep(){
  if(step!==1)return;
 
@@ -428,6 +604,7 @@ function nextStep(){
  },1000);
 }
 
+/* قفل الكتاب */
 function closeBook(){
  if(step!==2)return;
 
@@ -439,6 +616,7 @@ function closeBook(){
  document.getElementById('backBtn').disabled=false;
 }
 
+/* الصورة الأخيرة */
 function showBack(){
  if(step!==3)return;
 
@@ -449,6 +627,7 @@ function showBack(){
  document.getElementById('backBtn').disabled=true;
 }
 
+/* القلوب */
 function addHearts(){
  const area=document.getElementById('hearts');
 
