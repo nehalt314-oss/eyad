@@ -11,105 +11,152 @@
 *{box-sizing:border-box}
 
 html,body{
- margin:0;width:100%;height:100%;overflow:hidden
+ margin:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
 }
 
 body{
- display:grid;place-items:center;
+ display:grid;
+ place-items:center;
  background:radial-gradient(ellipse at center,#fff4dc 0%,#f5dfb4 72%,#e9c995 100%);
- font-family:Georgia,"Times New Roman",serif
+ font-family:Georgia,"Times New Roman",serif;
 }
 
 .scene{
- position:relative;width:min(94vw,440px);
- height:100svh;max-height:850px;
- perspective:1600px;display:grid;place-items:center
+ position:relative;
+ width:min(94vw,440px);
+ height:100svh;
+ max-height:850px;
+ perspective:1600px;
+ display:grid;
+ place-items:center;
 }
 
 .heading{
- position:absolute;top:6%;width:100%;
- text-align:center;color:#701327;
+ position:absolute;
+ top:6%;
+ width:100%;
+ text-align:center;
+ color:#701327;
  font-size:clamp(19px,5vw,25px);
- text-shadow:0 1px #fff
+ text-shadow:0 1px #fff;
+ z-index:15;
 }
 
 .heading small{
- display:block;margin-top:8px;
- font:13px Arial;color:#9a6551
+ display:block;
+ margin-top:8px;
+ font:13px Arial;
+ color:#9a6551;
 }
 
 .shadow{
- position:absolute;width:75%;height:17%;bottom:13%;
- border-radius:50%;background:#54202b30;filter:blur(24px)
+ position:absolute;
+ width:75%;
+ height:17%;
+ bottom:13%;
+ border-radius:50%;
+ background:#54202b30;
+ filter:blur(24px);
 }
 
+/* الظرف */
 .envelope{
- position:absolute;width:min(78vw,330px);
- height:210px;bottom:15%;z-index:8;
+ position:absolute;
+ width:min(78vw,330px);
+ height:210px;
+ bottom:15%;
+ z-index:8;
  filter:drop-shadow(0 15px 15px #4c1d2530);
- transition:opacity 1s
+ transition:opacity 1s;
 }
 
 .env-base{
- position:absolute;inset:0;border-radius:8px;
- background:#fffaf1;border:1px solid #e6d4bb;overflow:hidden
+ position:absolute;
+ inset:0;
+ border-radius:8px;
+ background:#fffaf1;
+ border:1px solid #e6d4bb;
+ overflow:hidden;
 }
 
 .env-base:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(140deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%),
- linear-gradient(220deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%)
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ linear-gradient(140deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%),
+ linear-gradient(220deg,transparent 49.5%,#e8d9c5 50%,transparent 50.5%);
 }
 
 .env-front{
- position:absolute;inset:0;
+ position:absolute;
+ inset:0;
  background:linear-gradient(145deg,#fffdf8,#eadcc9);
  clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%);
- z-index:3
+ z-index:3;
 }
 
 .flap{
- position:absolute;left:0;right:0;top:0;height:61%;
+ position:absolute;
+ left:0;
+ right:0;
+ top:0;
+ height:61%;
  background:linear-gradient(145deg,#fffdf8,#e9d8c1);
  clip-path:polygon(0 0,100% 0,50% 100%);
- transform-origin:top;z-index:4;
- transition:transform 1.2s cubic-bezier(.2,.75,.2,1)
+ transform-origin:top;
+ z-index:4;
+ transition:transform 1.2s cubic-bezier(.2,.75,.2,1);
 }
 
 .seal{
- position:absolute;z-index:5;left:50%;top:43%;
+ position:absolute;
+ z-index:5;
+ left:50%;
+ top:43%;
  transform:translate(-50%,-50%);
- font-size:30px;transition:opacity .35s
+ font-size:30px;
+ transition:opacity .35s;
 }
 
-/* الصورة الأولى الخارجة من الظرف */
+/* الصورة الأولى */
 .first-photo{
  position:absolute;
  width:min(76vw,315px);
  height:min(115vw,470px);
  max-height:62svh;
- bottom:20%;
- z-index:6;
+ bottom:25%;
+ left:50%;
+ z-index:12;
  opacity:0;
- transform:translateY(100px) scale(.7);
- transition:transform 1.5s cubic-bezier(.2,.75,.2,1),opacity 1s;
+ transform:translate(-50%,100px) scale(.7);
+ transition:
+ transform 1.5s cubic-bezier(.2,.75,.2,1),
+ opacity 1s;
  pointer-events:none;
 }
 
 .first-photo.show{
  opacity:1;
- transform:translateY(-50px) scale(1)
+ transform:translate(-50%,-30px) scale(1);
 }
 
 .first-photo.hide{
  opacity:0;
- transform:translateY(-80px) scale(.85)
+ transform:translate(-50%,-80px) scale(.85);
 }
 
 .first-photo img{
- width:100%;height:100%;object-fit:contain;
- background:white;border-radius:5px;
- box-shadow:0 12px 28px #35101b40
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
+ background:white;
+ border-radius:5px;
+ box-shadow:0 12px 28px #35101b40;
 }
 
 /* الكتاب */
@@ -118,75 +165,104 @@ body{
  width:min(76vw,315px);
  height:min(115vw,470px);
  max-height:62svh;
- bottom:20%;z-index:5;
+ bottom:20%;
+ left:50%;
+ z-index:6;
  opacity:0;
- transform:translateY(45px) scale(.78);
+ transform:translate(-50%,45px) scale(.78);
  transform-style:preserve-3d;
- transition:transform 1.35s cubic-bezier(.2,.75,.2,1),opacity .8s;
- pointer-events:none
+ transition:
+ transform 1.35s cubic-bezier(.2,.75,.2,1),
+ opacity .8s;
+ pointer-events:none;
 }
 
 .book-wrap.emerge{
  opacity:1;
- transform:translateY(-50px) scale(1)
+ transform:translate(-50%,-50px) scale(1);
 }
 
 .book{
- position:absolute;inset:0;
+ position:absolute;
+ inset:0;
  transform-style:preserve-3d;
- transition:transform 1.5s cubic-bezier(.2,.7,.15,1)
+ transition:transform 1.5s cubic-bezier(.2,.7,.15,1);
 }
 
+/* الصفحتان الداخليتان */
 .pages{
- position:absolute;inset:0;
- display:grid;grid-template-columns:1fr 1fr;
- direction:ltr;background:#fffaf0;
- border-radius:5px;overflow:hidden;
- box-shadow:0 12px 25px #35101b35
+ position:absolute;
+ inset:0;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ direction:ltr;
+ background:#fffaf0;
+ border-radius:5px;
+ overflow:hidden;
+ box-shadow:0 12px 25px #35101b35;
 }
 
 .pages img{
- width:100%;height:100%;
- object-fit:contain;background:#fffaf0;padding:4px
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
+ background:#fffaf0;
+ padding:3px;
 }
 
+/* الغلاف الأمامي والخلفي */
 .front-cover,.back-cover{
- position:absolute;inset:0;border-radius:5px;
- overflow:hidden;backface-visibility:hidden;
- box-shadow:0 12px 28px #35101b40
+ position:absolute;
+ inset:0;
+ border-radius:5px;
+ overflow:hidden;
+ backface-visibility:hidden;
+ box-shadow:0 12px 28px #35101b40;
 }
 
 .front-cover{
  z-index:3;
  transform-origin:left center;
- transition:transform 1.65s cubic-bezier(.2,.7,.15,1)
+ transition:transform 1.65s cubic-bezier(.2,.7,.15,1);
 }
 
 .front-cover img,.back-cover img{
- width:100%;height:100%;
- object-fit:contain;background:white
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
+ background:white;
 }
 
 .front-cover.open{
- transform:rotateY(-165deg)
+ transform:rotateY(-165deg);
 }
 
 .back-cover{
  transform:rotateY(180deg);
- z-index:2
+ z-index:2;
 }
 
 .book.show-back{
- transform:rotateY(180deg)
+ transform:rotateY(180deg);
 }
 
+/* القلوب */
 .hearts{
- position:absolute;inset:0;overflow:hidden;pointer-events:none
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
 }
 
 .heart{
- position:absolute;bottom:-30px;color:#9b1834;
- opacity:0;animation:float 6s linear infinite
+ position:absolute;
+ bottom:-30px;
+ color:#9b1834;
+ opacity:0;
+ animation:float 6s linear infinite;
 }
 
 @keyframes float{
@@ -195,17 +271,36 @@ body{
  100%{transform:translateY(-95svh) rotate(35deg);opacity:0}
 }
 
+/* الموبايل */
 @media(max-height:650px){
- .envelope{height:170px;bottom:12%}
- .book-wrap,.first-photo{height:58svh;bottom:18%}
- .book-wrap.emerge,.first-photo.show{
-  transform:translateY(-34px) scale(.9)
+ .envelope{
+  height:170px;
+  bottom:12%;
+ }
+
+ .book-wrap{
+  height:58svh;
+  bottom:18%;
+ }
+
+ .book-wrap.emerge{
+  transform:translate(-50%,-34px) scale(.9);
+ }
+
+ .first-photo{
+  height:58svh;
+  bottom:23%;
+ }
+
+ .first-photo.show{
+  transform:translate(-50%,-25px) scale(.9);
  }
 }
 </style>
 </head>
 
 <body>
+
 <main class="scene">
 
 <div class="heading">
@@ -231,12 +326,12 @@ body{
    <img src="IMG-20261224-WA0086.jpg" alt="الصورة الثالثة">
   </div>
 
-  <!-- غلاف الكتاب الأمامي -->
+  <!-- الغلاف الأمامي -->
   <div class="front-cover" id="frontCover">
    <img src="IMG-20261228-WA0002.jpg" alt="الغلاف الأمامي">
   </div>
 
-  <!-- الصورة الرابعة: غلاف الضهر -->
+  <!-- الصورة الرابعة غلاف الضهر -->
   <div class="back-cover">
    <img src="IMG-20261228-WA0001.jpg" alt="الصورة الرابعة">
   </div>
@@ -255,7 +350,8 @@ body{
 </main>
 
 <script>
-const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
+const pause = ms =>
+ new Promise(resolve => setTimeout(resolve,ms));
 
 async function startSurprise(){
 
@@ -267,53 +363,64 @@ async function startSurprise(){
  const envelope=document.getElementById('envelope');
  const first=document.getElementById('firstPhoto');
 
- // 1 - فتح الظرف
+ // فتح الظرف
  await pause(900);
+
  flap.style.transform='rotateX(180deg)';
  seal.style.opacity='0';
 
- await pause(1000);
+ await pause(1100);
 
- // 2 - خروج الصورة الأولى كاملة
+ // خروج الصورة الأولى كاملة
  first.classList.add('show');
 
- await pause(2800);
+ await pause(3200);
 
- // 3 - اختفاء الصورة الأولى وظهور الكتاب
+ // اختفاء الصورة الأولى بعد عرضها
  first.classList.add('hide');
+
  await pause(1000);
 
+ // اختفاء الظرف
  envelope.style.opacity='0';
- await pause(500);
 
+ await pause(700);
+
+ // ظهور الكتاب
  wrap.classList.add('emerge');
- await pause(1700);
 
- // 4 - فتح غلاف الكتاب وظهور الصورتين
+ await pause(1800);
+
+ // فتح الغلاف وظهور الصورتين
  cover.classList.add('open');
- await pause(3000);
 
- // 5 - قفل الكتاب
+ await pause(3500);
+
+ // قفل الكتاب
  cover.classList.remove('open');
- await pause(1900);
 
- // 6 - قلب الكتاب لظهور غلاف الضهر فقط
+ await pause(2000);
+
+ // قلب الكتاب لإظهار الصورة الرابعة
  book.classList.add('show-back');
- await pause(2200);
 
- // الصورة الرابعة تظل ظاهرة للنهاية
+ // تظل الصورة الرابعة ظاهرة للنهاية
 }
 
 function addHearts(){
+
  const area=document.getElementById('hearts');
 
  for(let i=0;i<13;i++){
+
   const h=document.createElement('span');
+
   h.className='heart';
   h.textContent='♥';
   h.style.left=(Math.random()*100)+'%';
   h.style.animationDelay=(Math.random()*6)+'s';
   h.style.fontSize=(12+Math.random()*13)+'px';
+
   area.appendChild(h);
  }
 }
