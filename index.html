@@ -61,12 +61,85 @@ body{
  filter:blur(24px);
 }
 
+/* العداد */
+.countdown-screen{
+ position:absolute;
+ inset:0;
+ z-index:60;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ text-align:center;
+ background:radial-gradient(ellipse at center,#fff4dc 0%,#f5dfb4 72%,#e9c995 100%);
+}
+
+.countdown-title{
+ color:#701327;
+ font-size:clamp(25px,7vw,34px);
+ margin-bottom:12px;
+}
+
+.countdown-subtitle{
+ color:#9a6551;
+ font:15px Arial;
+ margin-bottom:35px;
+}
+
+.timer{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+ width:100%;
+ max-width:370px;
+ direction:ltr;
+}
+
+.timer-box{
+ background:#78172d;
+ color:white;
+ border-radius:14px;
+ padding:17px 4px;
+ box-shadow:0 7px 18px #650b1c30;
+}
+
+.timer-number{
+ display:block;
+ font-size:clamp(25px,7vw,34px);
+ font-weight:bold;
+ font-family:Arial;
+}
+
+.timer-label{
+ display:block;
+ margin-top:7px;
+ font-size:12px;
+ color:#ffe6d8;
+}
+
+.countdown-footer{
+ margin-top:35px;
+ color:#78172d;
+ font-size:17px;
+}
+
+.countdown-heart{
+ font-size:30px;
+ margin-top:15px;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.2)}
+}
+
 /* شاشة الباسورد */
 .password-screen{
  position:absolute;
  inset:0;
  z-index:50;
- display:flex;
+ display:none;
  flex-direction:column;
  align-items:center;
  justify-content:center;
@@ -155,10 +228,6 @@ body{
  color:#9a6551;
  font-size:14px;
  margin-top:23px;
-}
-
-@keyframes pulse{
- 50%{transform:scale(1.15)}
 }
 
 /* الظرف */
@@ -417,6 +486,8 @@ button:disabled{
  .book-wrap{bottom:18%}
  .first-photo{bottom:20%}
  .controls{bottom:2%}
+ .countdown-subtitle{margin-bottom:22px}
+ .countdown-footer{margin-top:22px}
  .password-card{padding:20px}
  .password-subtitle{margin-bottom:18px}
 }
@@ -439,6 +510,49 @@ button:disabled{
 
 <div class="hearts" id="hearts"></div>
 <div class="shadow"></div>
+
+<!-- شاشة العداد -->
+<div class="countdown-screen" id="countdownScreen">
+
+ <div class="countdown-title">
+  Our Special Moment ❤️
+ </div>
+
+ <div class="countdown-subtitle">
+  Every beautiful moment starts with you
+ </div>
+
+ <div class="timer">
+
+  <div class="timer-box">
+   <span class="timer-number" id="days">00</span>
+   <span class="timer-label">Days</span>
+  </div>
+
+  <div class="timer-box">
+   <span class="timer-number" id="hours">00</span>
+   <span class="timer-label">Hours</span>
+  </div>
+
+  <div class="timer-box">
+   <span class="timer-number" id="minutes">00</span>
+   <span class="timer-label">Minutes</span>
+  </div>
+
+  <div class="timer-box">
+   <span class="timer-number" id="seconds">00</span>
+   <span class="timer-label">Seconds</span>
+  </div>
+
+ </div>
+
+ <div class="countdown-footer">
+  Waiting for our new year together...
+ </div>
+
+ <div class="countdown-heart">❤️</div>
+
+</div>
 
 <!-- شاشة الباسورد -->
 <div class="password-screen" id="passwordScreen">
@@ -541,13 +655,27 @@ button:disabled{
 </main>
 
 <script>
+
 let step=0;
 let unlocked=false;
 
+/* موعد رأس السنة بتوقيت مصر */
+const openingTime =
+ new Date('2026-12-31T22:00:00Z').getTime();
+
 const music=document.getElementById('bgMusic');
-const passwordScreen=document.getElementById('passwordScreen');
-const passwordInput=document.getElementById('passwordInput');
-const passwordError=document.getElementById('passwordError');
+
+const countdownScreen=
+ document.getElementById('countdownScreen');
+
+const passwordScreen=
+ document.getElementById('passwordScreen');
+
+const passwordInput=
+ document.getElementById('passwordInput');
+
+const passwordError=
+ document.getElementById('passwordError');
 
 const envelope=document.getElementById('envelope');
 const startBtn=document.getElementById('startBtn');
@@ -559,22 +687,79 @@ const wrap=document.getElementById('bookWrap');
 const cover=document.getElementById('frontCover');
 const book=document.getElementById('book');
 
-/* محاولة تشغيل الأغنية تلقائيا */
+/* تشغيل الموسيقى */
 function playMusic(){
- music.play().catch(()=>{
-  // سيعاد تشغيلها مع أول تفاعل من المستخدم
- });
+ music.play().catch(()=>{});
 }
 
-window.addEventListener('load',playMusic);
+playMusic();
 
 document.addEventListener('click',()=>{
- if(music.paused) playMusic();
+ if(music.paused)playMusic();
 },{once:true});
 
 document.addEventListener('touchstart',()=>{
- if(music.paused) playMusic();
+ if(music.paused)playMusic();
 },{once:true});
+
+/* العد التنازلي */
+function updateCountdown(){
+
+ const now=Date.now();
+ const difference=openingTime-now;
+
+ if(difference<=0){
+
+  document.getElementById('days').textContent='00';
+  document.getElementById('hours').textContent='00';
+  document.getElementById('minutes').textContent='00';
+  document.getElementById('seconds').textContent='00';
+
+  countdownScreen.style.display='none';
+
+  passwordScreen.style.display='flex';
+
+  return true;
+ }
+
+ const days=Math.floor(
+  difference/(1000*60*60*24)
+ );
+
+ const hours=Math.floor(
+  (difference/(1000*60*60))%24
+ );
+
+ const minutes=Math.floor(
+  (difference/(1000*60))%60
+ );
+
+ const seconds=Math.floor(
+  (difference/1000)%60
+ );
+
+ document.getElementById('days').textContent=
+  String(days).padStart(2,'0');
+
+ document.getElementById('hours').textContent=
+  String(hours).padStart(2,'0');
+
+ document.getElementById('minutes').textContent=
+  String(minutes).padStart(2,'0');
+
+ document.getElementById('seconds').textContent=
+  String(seconds).padStart(2,'0');
+
+ return false;
+}
+
+updateCountdown();
+
+const countdownInterval=setInterval(()=>{
+ if(updateCountdown()){
+  clearInterval(countdownInterval);
+ }
+},1000);
 
 /* التحقق من الباسورد */
 function checkPassword(){
@@ -592,13 +777,18 @@ function checkPassword(){
 
   setTimeout(()=>{
    passwordScreen.style.display='none';
+
    envelope.classList.add('visible');
+
    startBtn.classList.add('unlocked');
+
   },1000);
 
  }else{
 
-  passwordError.textContent='Oops! Try again, my love ❤️';
+  passwordError.textContent=
+   'Oops! Try again, my love ❤️';
+
   passwordInput.value='';
   passwordInput.focus();
 
@@ -607,9 +797,11 @@ function checkPassword(){
 }
 
 passwordInput.addEventListener('keydown',function(e){
+
  if(e.key==='Enter'){
   checkPassword();
  }
+
 });
 
 /* فتح الظرف */
@@ -623,13 +815,18 @@ function openEnvelope(){
  seal.style.opacity='0';
 
  setTimeout(()=>{
+
   envelope.style.opacity='0';
-  envelope.style.transform='translateY(30px) scale(.8)';
+
+  envelope.style.transform=
+   'translateY(30px) scale(.8)';
+
   envelope.style.pointerEvents='none';
 
   first.classList.add('show');
 
   startBtn.disabled=true;
+
   document.getElementById('nextBtn').disabled=false;
 
   setTimeout(()=>{
@@ -638,6 +835,7 @@ function openEnvelope(){
   },1000);
 
  },1100);
+
 }
 
 /* الانتقال للكتاب */
@@ -650,12 +848,17 @@ function nextStep(){
  wrap.classList.add('emerge');
 
  setTimeout(()=>{
+
   cover.classList.add('open');
+
   step=2;
 
   document.getElementById('nextBtn').disabled=true;
+
   document.getElementById('closeBtn').disabled=false;
+
  },1000);
+
 }
 
 /* قفل الكتاب */
@@ -668,7 +871,9 @@ function closeBook(){
  step=3;
 
  document.getElementById('closeBtn').disabled=true;
+
  document.getElementById('backBtn').disabled=false;
+
 }
 
 /* الصورة الأخيرة */
@@ -681,6 +886,7 @@ function showBack(){
  step=4;
 
  document.getElementById('backBtn').disabled=true;
+
 }
 
 /* القلوب */
@@ -694,8 +900,11 @@ function addHearts(){
 
   h.className='heart';
   h.textContent='♥';
+
   h.style.left=(Math.random()*100)+'%';
+
   h.style.animationDelay=(Math.random()*6)+'s';
+
   h.style.fontSize=(12+Math.random()*13)+'px';
 
   area.appendChild(h);
@@ -705,6 +914,7 @@ function addHearts(){
 }
 
 addHearts();
+
 </script>
 
 </body>
